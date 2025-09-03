@@ -38,15 +38,16 @@ function FontSizeOption({ id }: { id: number }) {
   const _setFontSize = (newFontSize) => {
     setInputValue(newFontSize + "");
     dispatch(setFontSize({ id: textObject.id, fontSize: newFontSize }));
+    setIsOpen(false);
   };
 
   const { stopPropagation } = useGlobalHooks();
 
   return (
-    <div className={styles.fontSizeOption}>
+    <div className={styles.dropDownContainer}>
       <img
-        src="textSize.svg"
-        className={styles.fontSizeOptionIcon}
+        src="fontSize.svg"
+        className={styles.optionIcon}
         onClick={handleOpen}
       />
 
