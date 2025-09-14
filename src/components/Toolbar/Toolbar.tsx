@@ -4,13 +4,12 @@ import Tool from "./Tool";
 import useUniversalInput from "@/hooks/useUniversalInput";
 import ShapeTool from "./ShapeTools";
 import { getCssColor } from "@/types/color";
-import Theme from "@/types/theme";
 import { useSelector } from "react-redux";
 import { RootState } from "@/state/store";
 
 function Toolbar() {
   const { stopPropagation } = useUniversalInput();
-  const theme: Theme = useSelector((state: RootState) => state.theme);
+  const { theme } = useSelector((state: RootState) => state.theme);
 
   return (
     <div
@@ -20,6 +19,7 @@ function Toolbar() {
       style={
         {
           "--primary": getCssColor(theme.primary),
+          "--onPrimary": getCssColor(theme.onPrimary),
           "--secondaryShadow": getCssColor({ ...theme.secondary, a: 0.15 }),
         } as any
       }
