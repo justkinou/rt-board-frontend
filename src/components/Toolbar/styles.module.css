@@ -23,6 +23,10 @@
   padding: 2px;
   transition: all 0.25s ease-out;
   overflow: visible;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .tool:hover {
